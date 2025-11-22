@@ -2,8 +2,20 @@ package main
 
 import (
 	"fmt"
+	"time"
+
+	zmq "github.com/pebbe/zmq4"
 )
 
 func main() {
-	fmt.Println("시작")
+	context, _ := zmq.NewContext()
+	socket, _ := context.NewSocket(zmq.REP)
+
+	socket.Bind("tcp://*:5555")
+	for {
+		message, _ := socket.Recv(0)
+		fmt.Printf("Received request: %s\n", message)
+		time.Sleep(time.Second)
+		socket.Send("World", 0)
+	}
 }

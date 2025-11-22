@@ -1,0 +1,12 @@
+{
+    "terminal.integrated.env.windows": {
+        "CC": "C:\\msys64\\mingw64\\bin\\gcc.exe",
+        "CGO_CFLAGS": "-IC:\\msys64\\mingw64\\include",
+        "CGO_LDFLAGS": "-LC:\\msys64\\mingw64\\lib -lzmq"
+    }
+}
+/*
+윈도우 환경에서 Go 언어로 ZMQ를 사용하기 위한 json 설정 파일입니다.
+gcc 컴파일러의 경로와 CGO 플래그들을 지정하여 ZMQ 라이브러리를 올바르게 링크할 수 있도록 했습니다.
+인터넷 검색과 생성형 AI 도구를 활용하여 작성했습니다.
+*/
