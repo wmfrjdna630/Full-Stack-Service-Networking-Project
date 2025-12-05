@@ -27,7 +27,7 @@ func main() {
 
 	total_temp := 0
 	update_nbr := 0
-	for update_nbr < 20 {
+	for ; update_nbr < 20; update_nbr++ {
 		message, _ := socket.Recv(0)
 		parts := strings.Split(message, " ")
 		zipcode := parts[0]
@@ -41,8 +41,8 @@ func main() {
 		_ = relhumidity
 
 		fmt.Printf("Receive temperature for zipcode '%s' was %s F\n", zip_filter, temperature_str)
-		update_nbr++
+		
 	}
 
-	fmt.Printf("Average temperature for zipcode '%s' was %d F\n", zip_filter, total_temp/(update_nbr+1))
+	fmt.Printf("Average temperature for zipcode '%s' was %d F\n", zip_filter, total_temp/(update_nbr))
 }
